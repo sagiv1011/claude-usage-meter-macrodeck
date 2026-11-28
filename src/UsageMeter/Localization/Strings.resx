@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- The default-language file. Every translation is checked against it and the fallback chain ends
+       here, so it is required even for a plugin that ships one language. Add a language by adding
+       Localization/Strings.<culture>.resx beside it (Strings.de.resx, Strings.pt-BR.resx).
+       A dotted key becomes a nested class: Actions.LogMessage.Name is Strings.Actions.LogMessage.Name(). -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Actions.OpenClaude.Name" xml:space="preserve">
+    <value>Open Claude</value>
+  </data>
+  <data name="Actions.OpenClaude.Description" xml:space="preserve">
+    <value>Opens the Claude desktop app.</value>
+  </data>
+  <data name="Actions.OpenClaude.Failed" xml:space="preserve">
+    <value>The Claude desktop app could not be opened. Is it installed?</value>
+  </data>
+  <data name="Widget.Usage.Name" xml:space="preserve">
+    <value>Claude usage</value>
+  </data>
+  <data name="Widget.Usage.Description" xml:space="preserve">
+    <value>Your Claude 5-hour and weekly usage limits and the context of your latest conversation, as rings or bars.</value>
+  </data>
+  <data name="Widget.Usage.FiveHour" xml:space="preserve">
+    <value>5-hour</value>
+  </data>
+  <data name="Widget.Usage.SevenDay" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Widget.Usage.NoData" xml:space="preserve">
+    <value>No data yet</value>
+  </data>
+  <data name="Widget.Usage.Updated" xml:space="preserve">
+    <value>Updated {age} ago</value>
+    <comment>Compact data age, for example 5m or 2h 10m.</comment>
+  </data>
+  <data name="Widget.Usage.Config.Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Widget.Usage.Config.StyleRing" xml:space="preserve">
+    <value>Ring</value>
+  </data>
+  <data name="Widget.Usage.Config.StyleBar" xml:space="preserve">
+    <value>Bar</value>
+  </data>
+  <data name="Widget.Usage.Config.Metrics" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Widget.Usage.Config.MetricsBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="Widget.Usage.Config.ShowUpdated" xml:space="preserve">
+    <value>Show when the data was updated</value>
+  </data>
+  <data name="Widget.Usage.Config.Thresholds" xml:space="preserve">
+    <value>Color thresholds</value>
+  </data>
+  <data name="Variables.FiveHourPercent" xml:space="preserve">
+    <value>Claude 5-hour usage</value>
+  </data>
+  <data name="Variables.SevenDayPercent" xml:space="preserve">
+    <value>Claude weekly usage</value>
+  </data>
+  <data name="Variables.FiveHourResetsIn" xml:space="preserve">
+    <value>Claude 5-hour reset in</value>
+  </data>
+  <data name="Variables.SevenDayResetsIn" xml:space="preserve">
+    <value>Claude weekly reset in</value>
+  </data>
+  <data name="Variables.UsageAgeMinutes" xml:space="preserve">
+    <value>Claude usage data age</value>
+  </data>
+  <data name="Variables.UsageIsCurrent" xml:space="preserve">
+    <value>Claude usage data is current</value>
+  </data>
+  <data name="Widget.Usage.Config.TabGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Widget.Usage.Config.TabTexts" xml:space="preserve">
+    <value>Texts</value>
+  </data>
+  <data name="Widget.Usage.Config.TextFiveHourTitle" xml:space="preserve">
+    <value>5-hour title</value>
+  </data>
+  <data name="Widget.Usage.Config.TextFiveHourPercent" xml:space="preserve">
+    <value>5-hour percentage</value>
+  </data>
+  <data name="Widget.Usage.Config.TextFiveHourReset" xml:space="preserve">
+    <value>5-hour reset time</value>
+  </data>
+  <data name="Widget.Usage.Config.TextSevenDayTitle" xml:space="preserve">
+    <value>Weekly title</value>
+  </data>
+  <data name="Widget.Usage.Config.TextSevenDayPercent" xml:space="preserve">
+    <value>Weekly percentage</value>
+  </data>
+  <data name="Widget.Usage.Config.TextSevenDayReset" xml:space="preserve">
+    <value>Weekly reset time</value>
+  </data>
+  <data name="Widget.Usage.Config.TextUpdated" xml:space="preserve">
+    <value>Last updated</value>
+  </data>
+  <data name="Widget.Usage.Config.TextSize" xml:space="preserve">
+    <value>Size (%)</value>
+  </data>
+  <data name="Widget.Usage.Config.TextColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Widget.Usage.Config.TextFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Widget.Usage.Context" xml:space="preserve">
+    <value>Context</value>
+  </data>
+  <data name="Widget.Usage.Config.ContextLong" xml:space="preserve">
+    <value>Context (open conversation)</value>
+  </data>
+  <data name="Widget.Usage.Config.TextContextTitle" xml:space="preserve">
+    <value>Context title</value>
+  </data>
+  <data name="Widget.Usage.Config.TextContextPercent" xml:space="preserve">
+    <value>Context percentage</value>
+  </data>
+  <data name="Widget.Usage.Config.TextContextDetail" xml:space="preserve">
+    <value>Context tokens</value>
+  </data>
+  <data name="Variables.ContextPercent" xml:space="preserve">
+    <value>Claude context used</value>
+  </data>
+  <data name="Variables.Model" xml:space="preserve">
+    <value>Claude model</value>
+  </data>
+  <data name="Variables.Project" xml:space="preserve">
+    <value>Claude project</value>
+  </data>
+  <data name="Actions.RefreshUsage.Name" xml:space="preserve">
+    <value>Refresh Claude usage</value>
+  </data>
+  <data name="Actions.RefreshUsage.Description" xml:space="preserve">
+    <value>Fetches your current usage limits through the Claude desktop app and updates the tiles. Takes a few seconds and uses no tokens.</value>
+  </data>
+  <data name="Actions.RefreshUsage.NotFound" xml:space="preserve">
+    <value>The Claude desktop app was not found on this computer, or its Code tab has not been opened yet. Open the Code tab in the Claude app once, then try again.</value>
+  </data>
+  <data name="Widget.Usage.Config.Elements" xml:space="preserve">
+    <value>Texts on the tile</value>
+  </data>
+  <data name="Widget.Usage.Config.ElementTitles" xml:space="preserve">
+    <value>Titles</value>
+  </data>
+  <data name="Widget.Usage.Config.ElementPercentages" xml:space="preserve">
+    <value>Percentages</value>
+  </data>
+  <data name="Widget.Usage.Config.ElementDetails" xml:space="preserve">
+    <value>Reset times and tokens</value>
+  </data>
+  <data name="Widget.Usage.Config.TabUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Widget.Usage.Config.UpdatesIntro" xml:space="preserve">
+    <value>The tile works with just the Claude desktop app. Usage limits are fetched by the Claude Code engine built into the app (no tokens used), automatically and whenever you press the tile. Context, model and project come from your latest conversation in the app's Code tab.</value>
+  </data>
+  <data name="Widget.Usage.Config.AutoRefresh" xml:space="preserve">
+    <value>Refresh usage automatically</value>
+  </data>
+  <data name="Widget.Usage.Config.AutoRefreshOff" xml:space="preserve">
+    <value>Off (only when pressed)</value>
+  </data>
+  <data name="Widget.Usage.Config.AutoRefreshMinutes" xml:space="preserve">
+    <value>Every {minutes} min</value>
+    <comment>[minutes:int] Interval in minutes.</comment>
+  </data>
+  <data name="Widget.Usage.Config.AutoRefreshSeconds" xml:space="preserve">
+    <value>Every {seconds} sec</value>
+    <comment>[seconds:int] Interval in seconds.</comment>
+  </data>
+  <data name="Widget.Usage.Config.ContextWindow" xml:space="preserve">
+    <value>Context window size</value>
+  </data>
+  <data name="Widget.Usage.Config.ContextWindowAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Actions.RefreshUsage.Started" xml:space="preserve">
+    <value>Refreshing Claude usage...</value>
+  </data>
+  <data name="Widget.Usage.Refreshing" xml:space="preserve">
+    <value>Refreshing...</value>
+  </data>
+  <data name="Widget.Usage.Config.Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Widget.Usage.Config.LayoutAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Widget.Usage.Config.LayoutHorizontal" xml:space="preserve">
+    <value>Side by side</value>
+  </data>
+  <data name="Widget.Usage.Config.LayoutVertical" xml:space="preserve">
+    <value>Stacked</value>
+  </data>
+  <data name="Widget.Usage.Config.DefaultFont" xml:space="preserve">
+    <value>Default font</value>
+  </data>
+  <data name="Widget.Usage.Config.Reset" xml:space="preserve">
+    <value>Reset to default</value>
+  </data>
+  <data name="Widget.Usage.Config.LookHeading" xml:space="preserve">
+    <value>Look</value>
+  </data>
+  <data name="Widget.Usage.Config.TextsIntro" xml:space="preserve">
+    <value>Only the texts that are on in General are listed. Click a name to open its settings.</value>
+  </data>
+  <data name="Widget.Usage.Config.UpdatesHeading" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+</root>

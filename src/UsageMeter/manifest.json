@@ -1,0 +1,27 @@
+﻿{
+  "$schema": "https://schemas.macro-deck.app/plugin-manifest-v1.schema.json",
+  "manifestVersion": 1,
+  "id": "com.sagiv1011.claude-usage-meter",
+  "name": "Usage Meter for Claude",
+  "version": "1.0.0",
+  "description": "Shows your Claude 5-hour and weekly usage limits and the context of your latest conversation on a customizable deck tile. Works with just the Claude desktop app.",
+  "icon": "Assets/icon.svg",
+  "entrypoints": {
+    "win-x64": { "executable": "runtimes/win-x64/UsageMeter.dll", "runtime": { "kind": "FrameworkDependent", "dotnetVersion": "10.0" } }
+  },
+  "publisher": {
+    "name": "sagiv1011"
+  },
+  "license": "MIT",
+  "permissions": ["fs:user-files", "process:spawn"],
+  "repository": "https://github.com/sagiv1011/claude-usage-meter",
+  "compatibility": {
+    "macroDeck": ">=3.0.0-0"
+  },
+  "ai": {
+    "interaction": false,
+    "generatedContent": false,
+    "generatedAssets": true,
+    "services": []
+  }
+}
