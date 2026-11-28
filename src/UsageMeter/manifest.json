@@ -14,7 +14,7 @@
   },
   "license": "MIT",
   "permissions": ["fs:user-files", "process:spawn"],
-  "repository": "https://github.com/sagiv1011/claude-usage-meter",
+  "repository": "https://github.com/sagiv1011/claude-usage-meter-macrodeck",
   "compatibility": {
     "macroDeck": ">=3.0.0-0"
   },
