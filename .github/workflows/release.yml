@@ -13,4 +13,5 @@ jobs:
     with:
       version: ${{ github.event.release.tag_name }}
       source: src/UsageMeter
+      cli-version: "3.0.5"
       changelog: ${{ github.event.release.body }}
