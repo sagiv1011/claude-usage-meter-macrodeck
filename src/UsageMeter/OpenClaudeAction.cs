@@ -39,15 +39,15 @@ public sealed class OpenClaudeAction : IActionDefinition
 
 		public Executor(ILogger logger) => _logger = logger;
 
-		public Task<ActionResult> ExecuteAsync(ActionExecutionContext context)
+		public async Task<ActionResult> ExecuteAsync(ActionExecutionContext context)
 		{
-			// Without the Claude desktop app nothing handles claude://, and Windows would then wait for a person to
-			// pick an app. Say so at once instead of starting anything.
-			if (!IsLinkRegistered())
+			// Without the Claude desktop app nothing handles claude://. Windows would then wait for a person to pick
+			// an app, and Linux would do nothing at all. Say so at once instead of starting anything.
+			if (!await IsLinkRegisteredAsync(context.CancellationToken).ConfigureAwait(false))
 			{
-				return Task.FromResult(ActionResult.Failed(
+				return ActionResult.Failed(
 					ActionErrorCodes.Unavailable,
-					Strings.Actions.OpenClaude.Failed()));
+					Strings.Actions.OpenClaude.Failed());
 			}
 
 			// Starting through the shell can take a moment; the action answers at once and never blocks the plugin.
@@ -62,11 +62,16 @@ public sealed class OpenClaudeAction : IActionDefinition
 					_logger.Warning(ex, "Opening the Claude desktop app failed");
 				}
 			});
-			return ActionResult.SucceededTask;
+			return ActionResult.Success();
 		}
 
-		private static bool IsLinkRegistered()
+		private static async Task<bool> IsLinkRegisteredAsync(CancellationToken cancellationToken)
 		{
+			if (OperatingSystem.IsLinux())
+			{
+				return await HasLinuxHandlerAsync(cancellationToken).ConfigureAwait(false);
+			}
+
 			if (!OperatingSystem.IsWindows())
 			{
 				return true;
@@ -78,6 +83,36 @@ public sealed class OpenClaudeAction : IActionDefinition
 				return key is not null;
 			}
 			catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+			{
+				return true;
+			}
+		}
+
+		/// <summary>Where the desktop cannot be asked, the link is tried anyway.</summary>
+		private static async Task<bool> HasLinuxHandlerAsync(CancellationToken cancellationToken)
+		{
+			var start = new ProcessStartInfo("xdg-mime") { RedirectStandardOutput = true };
+			foreach (var argument in new[] { "query", "default", "x-scheme-handler/claude" })
+			{
+				start.ArgumentList.Add(argument);
+			}
+
+			using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			timeout.CancelAfter(TimeSpan.FromSeconds(5));
+			try
+			{
+				using var process = Process.Start(start);
+				if (process is null)
+				{
+					return true;
+				}
+
+				var handler = await process.StandardOutput.ReadToEndAsync(timeout.Token).ConfigureAwait(false);
+				await process.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+				return process.ExitCode != 0 || !string.IsNullOrWhiteSpace(handler);
+			}
+			catch (Exception ex) when (ex is Win32Exception or InvalidOperationException
+				|| (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
 			{
 				return true;
 			}

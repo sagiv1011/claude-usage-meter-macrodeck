@@ -162,7 +162,7 @@ public static class ClaudeCliLocator
 
 		// The Claude desktop app ships its own Claude Code for the Code tab, so a user with only the desktop
 		// app installed is covered. It is preferred over any separately installed copy.
-		var desktop = FindInDesktopApp(home, executableNames[0]);
+		var desktop = FindInDesktopApp(executableNames[0]);
 		if (desktop is not null)
 		{
 			return desktop;
@@ -197,35 +197,12 @@ public static class ClaudeCliLocator
 	}
 
 	/// <summary>
-	/// The desktop app keeps Claude Code in <c>claude-code/&lt;version&gt;/&lt;build&gt;/</c> inside its data folder:
-	/// <c>%LOCALAPPDATA%\Claude-Data\claude_*</c> for the Microsoft Store package, <c>%APPDATA%\Claude</c> for the
-	/// installer build, <c>~/Library/Application Support/Claude</c> on macOS. The newest version wins.
+	/// The desktop app keeps Claude Code in <c>claude-code/&lt;version&gt;/&lt;build&gt;/</c> inside its data folder.
+	/// The newest version wins.
 	/// </summary>
-	private static string? FindInDesktopApp(string home, string executableName)
+	private static string? FindInDesktopApp(string executableName)
 	{
-		var roots = new List<string>();
-		if (OperatingSystem.IsWindows())
-		{
-			var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-			var storeData = Path.Combine(localAppData, "Claude-Data");
-			if (Directory.Exists(storeData))
-			{
-				roots.AddRange(Directory.EnumerateDirectories(storeData, "claude_*"));
-			}
-
-			roots.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Claude"));
-			roots.Add(Path.Combine(localAppData, "Claude"));
-		}
-		else if (OperatingSystem.IsMacOS())
-		{
-			roots.Add(Path.Combine(home, "Library", "Application Support", "Claude"));
-		}
-		else
-		{
-			roots.Add(Path.Combine(home, ".config", "Claude"));
-		}
-
-		return roots
+		return ClaudeDesktop.DataRoots()
 			.Select(root => Path.Combine(root, "claude-code"))
 			.Where(Directory.Exists)
 			.SelectMany(Directory.EnumerateDirectories)

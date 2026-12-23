@@ -24,7 +24,7 @@ public sealed record WindowDisplay(bool HasValue, double Percent, string Percent
 			untilReset is { } span ? UsageFormat.Duration(span) : "--");
 	}
 
-	/// <summary>Context windows a Claude model can have; Auto picks the smallest one that fits the tokens in use.</summary>
+	/// <summary>Context windows a Claude model can have, used when a conversation's window is unknown.</summary>
 	public static readonly long[] KnownWindows = [200_000, 1_000_000];
 
 	/// <param name="windowOverride">A window size the user chose, or null for automatic.</param>
@@ -39,7 +39,7 @@ public sealed record WindowDisplay(bool HasValue, double Percent, string Percent
 			return Empty;
 		}
 
-		var window = windowOverride ?? KnownWindows.FirstOrDefault(size => tokens <= size, KnownWindows[^1]);
+		var window = windowOverride ?? session.Window ?? KnownWindows.FirstOrDefault(size => tokens <= size, KnownWindows[^1]);
 		var share = tokens * 100.0 / window;
 		return new WindowDisplay(
 			true,

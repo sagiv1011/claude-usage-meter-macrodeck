@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using MacroDeck.Plugin.Testing;
 using NUnit.Framework;
 using UsageMeter.Usage;
@@ -74,7 +74,11 @@ public sealed class TranscriptReaderTests
 	[Explicit("Reads the developer's real transcripts; run by hand.")]
 	public async Task Reads_the_local_latest_conversation()
 	{
-		var (snapshot, _) = await new TranscriptReader(TranscriptReader.DefaultProjectsDirectory()).ReadAsync(CancellationToken.None);
+		var reader = new TranscriptReader(
+			TranscriptReader.DefaultProjectsDirectory(),
+			new DesktopSessions(ClaudeDesktop.DataRoots),
+			new ContextWindows(TranscriptReader.DefaultConfigDirectory()));
+		var (snapshot, _) = await reader.ReadAsync(CancellationToken.None);
 		var display = UsageDisplay.From(snapshot, DateTimeOffset.UtcNow, UsageMonitor.MaxFreshAge);
 		TestContext.Out.WriteLine($"model {display.Model}, project {display.Project}, context {display.Context.PercentText} ({display.Context.Detail})");
 		Assert.That(snapshot, Is.Not.Null);

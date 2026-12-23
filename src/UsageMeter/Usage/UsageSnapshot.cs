@@ -17,8 +17,15 @@ public sealed record UsageWindow(double Percent, DateTimeOffset? ResetsAt)
 		ResetsAt is { } resetsAt ? (resetsAt > now ? resetsAt - now : TimeSpan.Zero) : null;
 }
 
-/// <summary>The latest Claude Code conversation, as its transcript last recorded it.</summary>
-public sealed record SessionInfo(string? Model, string? Project, long? ContextTokens);
+/// <summary>The current Claude Code conversation, as its transcript last recorded it.</summary>
+/// <param name="Window">The conversation's context window, if it could be determined.</param>
+public sealed record SessionInfo(
+	string? Model,
+	string? Project,
+	long? ContextTokens,
+	long? Window = null,
+	string? ModelId = null,
+	string? Directory = null);
 
 public enum UsageSource
 {

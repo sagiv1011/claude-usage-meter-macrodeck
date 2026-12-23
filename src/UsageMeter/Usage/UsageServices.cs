@@ -8,7 +8,10 @@ public static class UsageServices
 	{
 		services.AddSingleton(TimeProvider.System);
 		services.AddSingleton<IUsageFileReader>(_ => new SharedFileReader(ClaudeConfigLocator.ConfigFilePath()));
-		services.AddSingleton(_ => new TranscriptReader(TranscriptReader.DefaultProjectsDirectory()));
+		services.AddSingleton(_ => new TranscriptReader(
+			TranscriptReader.DefaultProjectsDirectory(),
+			new DesktopSessions(ClaudeDesktop.DataRoots),
+			new ContextWindows(TranscriptReader.DefaultConfigDirectory())));
 		services.AddSingleton(provider => new UsageMonitor(
 			provider.GetRequiredService<IUsageFileReader>(),
 			provider.GetRequiredService<TimeProvider>(),
