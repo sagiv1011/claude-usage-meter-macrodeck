@@ -163,6 +163,16 @@ public sealed class ConversationContextTests
 	}
 
 	[Test]
+	public void The_claude_link_counts_as_handled_with_a_registry_command_or_the_desktop_app_folder()
+	{
+		var missing = Path.Combine(_root, "not-installed");
+
+		Assert.That(OpenClaudeAction.IsHandledOnWindows(true, [missing]), Is.True);
+		Assert.That(OpenClaudeAction.IsHandledOnWindows(false, [missing, _root]), Is.True);
+		Assert.That(OpenClaudeAction.IsHandledOnWindows(false, [missing]), Is.False);
+	}
+
+	[Test]
 	public void Project_settings_override_user_settings()
 	{
 		var project = Path.Combine(_root, "work");

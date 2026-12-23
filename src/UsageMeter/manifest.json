@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "com.sagiv1011.claude-usage-meter",
   "name": "Usage Meter for Claude",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Shows your Claude 5-hour and weekly usage limits and the context of your current conversation on a customizable deck tile. Needs the Claude desktop app; on Linux also a one-time Claude Code sign-in (see README).",
   "icon": "Assets/icon.svg",
   "entrypoints": {

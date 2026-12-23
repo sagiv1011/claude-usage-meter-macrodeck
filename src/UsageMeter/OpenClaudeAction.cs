@@ -4,6 +4,7 @@ using MacroDeck.Localization;
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
 using Serilog;
+using UsageMeter.Usage;
 
 namespace UsageMeter;
 
@@ -32,6 +33,13 @@ public sealed class OpenClaudeAction : IActionDefinition
 	public ActionRiskCategory RiskCategory => ActionRiskCategory.Programs;
 
 	public IActionExecutor CreateExecutor() => new Executor(_logger);
+
+	/// <summary>
+	/// The Microsoft Store package registers <c>claude://</c> without the classic registry command, so the desktop
+	/// app's data folder also counts as a handler.
+	/// </summary>
+	public static bool IsHandledOnWindows(bool hasRegistryCommand, IEnumerable<string> desktopDataRoots) =>
+		hasRegistryCommand || desktopDataRoots.Any(Directory.Exists);
 
 	private sealed class Executor : IActionExecutor
 	{
@@ -80,7 +88,7 @@ public sealed class OpenClaudeAction : IActionDefinition
 			try
 			{
 				using var key = Microsoft.Win32.Registry.ClassesRoot.OpenSubKey(@"claude\shell\open\command");
-				return key is not null;
+				return IsHandledOnWindows(key is not null, ClaudeDesktop.DataRoots());
 			}
 			catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
 			{
